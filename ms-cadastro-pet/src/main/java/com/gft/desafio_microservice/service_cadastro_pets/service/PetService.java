@@ -1,0 +1,61 @@
+package com.gft.desafio_microservice.service_cadastro_pets.service;
+
+import java.util.List;
+
+import org.springframework.beans.BeanUtils;
+import org.springframework.stereotype.Service;
+
+import com.gft.desafio_microservice.service_cadastro_pets.client.CatApiClient;
+import com.gft.desafio_microservice.service_cadastro_pets.client.DogApiClient;
+import com.gft.desafio_microservice.service_cadastro_pets.client.dto.CatApiBreedResponse;
+import com.gft.desafio_microservice.service_cadastro_pets.client.dto.DogApiBreedResponse;
+import com.gft.desafio_microservice.service_cadastro_pets.dtos.PetDto;
+import com.gft.desafio_microservice.service_cadastro_pets.entity.Pet;
+import com.gft.desafio_microservice.service_cadastro_pets.enuns.Especie;
+import com.gft.desafio_microservice.service_cadastro_pets.repository.PetRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class PetService {
+
+   private final PetRepository petRepository;
+   private final CatApiClient catApiClient;
+   private final DogApiClient dogApiClient;
+   
+   public Pet savePet(PetDto petDto) {
+      var petEntity = new Pet();
+      BeanUtils.copyProperties(petDto, petEntity);
+      petEntity.setEspecie(Especie.valueOf(petDto.especie().toUpperCase()));
+      getAditionalPetData(petEntity);
+      petRepository.save(petEntity);
+      return petEntity;
+   }
+
+   private void getAditionalPetData(Pet pet) {
+      switch (pet.getEspecie()) {
+      case CACHORRO:
+	 List<DogApiBreedResponse> dogResponse = dogApiClient.buscarRaca(pet
+	       .getRaca());
+	 if (!dogResponse.isEmpty()) {
+	    var breedData = dogResponse.getFirst();
+	    pet.setRaca(breedData.name());
+	    pet.setImagem(breedData.getImageUrl());
+	 }
+	 break;
+      case GATO:
+	 List<CatApiBreedResponse> catResponse = catApiClient.buscarRaca(pet
+	       .getRaca());
+	 if (!catResponse.isEmpty()) {
+	    var breedData = catResponse.getFirst();
+	    pet.setRaca(breedData.name());
+	    pet.setImagem(breedData.getImageUrl());
+	 }
+	 break;
+      default:
+	 throw new IllegalArgumentException("Unexpected value: " + pet
+	       .getEspecie());
+      }
+   }
+}

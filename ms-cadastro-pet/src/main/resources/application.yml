@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: service-cadastro-pets
+  profiles:
+    active:
+    - test
+    
+catAPI:
+  key: "live_fi09t9ETpdnM78GGaInovYwTOuLB4hfbvxMlzXckahFiRJwoCresXP324E92hYkz"
