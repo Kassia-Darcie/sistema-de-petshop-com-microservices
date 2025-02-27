@@ -1,8 +1,12 @@
 package com.gft.desafio_microservice.service_cadastro_pets.service;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import com.gft.desafio_microservice.service_cadastro_pets.client.CatApiClient;
@@ -20,7 +24,9 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class PetService {
 
+   @Autowired
    private final PetRepository petRepository;
+
    private final CatApiClient catApiClient;
    private final DogApiClient dogApiClient;
    
@@ -31,6 +37,14 @@ public class PetService {
       getAditionalPetData(petEntity);
       petRepository.save(petEntity);
       return petEntity;
+   }
+
+   public List<Pet> listAllPets(Specification<Pet> spec) {
+      return petRepository.findAll(spec);
+   }
+
+   public Optional<Pet> findPetById(UUID id) {
+      return petRepository.findById(id);
    }
 
    private void getAditionalPetData(Pet pet) {

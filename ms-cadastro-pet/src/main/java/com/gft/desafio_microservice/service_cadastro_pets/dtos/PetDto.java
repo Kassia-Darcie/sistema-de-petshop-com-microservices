@@ -9,7 +9,7 @@ public record PetDto(@NotBlank String nome,
       @NotBlank String tutor,
       @NotBlank @Email String emailTutor,
       @NotBlank String raca,
-      @NotBlank Integer idade,
+      @NotBlank @Pattern(regexp = "^(0|[0-9]|10|11) meses$|^([1-9][0-9]*) anos?$", message = "Formato inválido") String idade,
       Double peso,
       String cor,
       @NotBlank String descricao) {

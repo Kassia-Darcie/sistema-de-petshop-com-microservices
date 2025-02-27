@@ -37,7 +37,7 @@ public class Pet {
     private String emailTutor;
     @Column(columnDefinition = "VARCHAR(50) DEFAULT 'Sem raça definida'")
     private String raca;
-    private Integer idade;
+    private String idade;
     private Double peso;
     private String cor;
     private String descricao;
