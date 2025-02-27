@@ -72,4 +72,19 @@ public class PetService {
 	       .getEspecie());
       }
    }
+
+   public void updatePet(UUID id, PetDto pet) {
+      var petToUpdate = this.findPetById(id).orElseThrow();
+      petToUpdate.setTutor(pet.tutor());
+      petToUpdate.setEmailTutor(pet.emailTutor());
+      petToUpdate.setIdade(pet.idade());
+      petToUpdate.setPeso(pet.peso());
+      petToUpdate.setDescricao(pet.descricao());
+      petRepository.save(petToUpdate);
+   }
+
+   public void deletePet(UUID id) {
+      petRepository.deleteById(id);
+
+   }
 }
