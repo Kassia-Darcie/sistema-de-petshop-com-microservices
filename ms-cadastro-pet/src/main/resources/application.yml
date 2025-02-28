@@ -1,3 +1,5 @@
+server:
+  port: 6000
 spring:
   application:
     name: service-cadastro-pets
@@ -10,7 +12,21 @@ spring:
     show-sql: true
     hibernate:
       ddl-auto: update
-      
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+    instance:
+      instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+      prefer-ip-address: true
+
     
 catAPI:
   key: "live_fi09t9ETpdnM78GGaInovYwTOuLB4hfbvxMlzXckahFiRJwoCresXP324E92hYkz"

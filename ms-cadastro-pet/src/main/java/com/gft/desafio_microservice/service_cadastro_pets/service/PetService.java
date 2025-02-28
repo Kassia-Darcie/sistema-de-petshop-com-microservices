@@ -4,6 +4,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.gft.desafio_microservice.service_cadastro_pets.rabbitmq.DadosPetParaAgendamento;
+import com.gft.desafio_microservice.service_cadastro_pets.rabbitmq.PetCreatedPublisher;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
@@ -24,19 +27,23 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class PetService {
 
-   @Autowired
    private final PetRepository petRepository;
-
    private final CatApiClient catApiClient;
    private final DogApiClient dogApiClient;
+   private final PetCreatedPublisher petCreatedPublisher;
    
    public Pet savePet(PetDto petDto) {
-      var petEntity = new Pet();
-      BeanUtils.copyProperties(petDto, petEntity);
-      petEntity.setEspecie(Especie.valueOf(petDto.especie().toUpperCase()));
-      getAditionalPetData(petEntity);
-      petRepository.save(petEntity);
-      return petEntity;
+       try {
+           var petEntity = new Pet();
+           BeanUtils.copyProperties(petDto, petEntity);
+           petEntity.setEspecie(Especie.valueOf(petDto.especie().toUpperCase()));
+           getAditionalPetData(petEntity);
+           petRepository.save(petEntity);
+           petCreatedPublisher.criarAgendamentoAutomatico(DadosPetParaAgendamento.fromEntity(petEntity));
+           return petEntity;
+       } catch (JsonProcessingException e) {
+           throw new RuntimeException(e);
+       }
    }
 
    public List<Pet> listAllPets(Specification<Pet> spec) {
