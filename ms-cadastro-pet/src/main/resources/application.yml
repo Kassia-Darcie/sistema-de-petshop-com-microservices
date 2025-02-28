@@ -3,7 +3,14 @@ spring:
     name: service-cadastro-pets
   profiles:
     active:
-    - test
+    - dev
+    
+  jpa:
+    defer-datasource-initialization: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+      
     
 catAPI:
   key: "live_fi09t9ETpdnM78GGaInovYwTOuLB4hfbvxMlzXckahFiRJwoCresXP324E92hYkz"
