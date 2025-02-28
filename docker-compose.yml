@@ -8,11 +8,18 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: "guest"
       RABBITMQ_DEFAULT_PASS: "guest"
+
   db-agendamento:
     image: postgres:12-alpine
     container_name: desafioMs-db-agendamento
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_USER: "root"
+      POSTGRES_USER: "postgres"
       POSTGRES_PASSWORD: "root"
+      POSTGRES_DB: "db_agendamento"
+    volumes:
+      - db-agendamento-data:/var/lib/postgresql/data
+
+volumes:
+  db-agendamento-data:

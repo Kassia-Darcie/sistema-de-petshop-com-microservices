@@ -1,0 +1,27 @@
+server:
+  port: 7000
+
+spring:
+  application:
+    name: service-agendamento
+  datasource:
+    url: "jdbc:postgresql://localhost:5432/db_agendamento"
+    driver-class-name: "org.postgresql.Driver"
+    username: "postgres"
+    password: "root"
+
+  jpa:
+    defer-datasource-initialization: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+rabbitmq:
+  queues:
+    pet-created: "pet_created"

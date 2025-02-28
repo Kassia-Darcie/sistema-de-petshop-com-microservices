@@ -38,8 +38,8 @@ public class PetService {
            BeanUtils.copyProperties(petDto, petEntity);
            petEntity.setEspecie(Especie.valueOf(petDto.especie().toUpperCase()));
            getAditionalPetData(petEntity);
-           petRepository.save(petEntity);
-           petCreatedPublisher.criarAgendamentoAutomatico(DadosPetParaAgendamento.fromEntity(petEntity));
+           Pet createdPet = petRepository.save(petEntity);
+           petCreatedPublisher.criarAgendamentoAutomatico(DadosPetParaAgendamento.fromEntity(createdPet));
            return petEntity;
        } catch (JsonProcessingException e) {
            throw new RuntimeException(e);

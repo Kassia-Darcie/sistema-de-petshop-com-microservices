@@ -27,6 +27,9 @@ eureka:
       instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
       prefer-ip-address: true
 
-    
+rabbitmq:
+  queues:
+    pet-created: "pet_created"
+
 catAPI:
   key: "live_fi09t9ETpdnM78GGaInovYwTOuLB4hfbvxMlzXckahFiRJwoCresXP324E92hYkz"
