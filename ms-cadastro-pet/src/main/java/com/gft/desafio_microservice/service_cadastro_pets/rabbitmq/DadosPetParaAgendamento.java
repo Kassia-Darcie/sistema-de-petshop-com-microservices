@@ -1,5 +1,7 @@
 package com.gft.desafio_microservice.service_cadastro_pets.rabbitmq;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gft.desafio_microservice.service_cadastro_pets.entity.Pet;
 
 import java.util.UUID;
@@ -20,5 +22,10 @@ public record DadosPetParaAgendamento(UUID petId,
                                            pet.getEmailTutor(),
                                            pet.getRaca(),
                                            pet.getIdade());
+    }
+
+    public String toJson() throws JsonProcessingException {
+        ObjectMapper objectMapper = new ObjectMapper();
+        return objectMapper.writeValueAsString(this);
     }
 }

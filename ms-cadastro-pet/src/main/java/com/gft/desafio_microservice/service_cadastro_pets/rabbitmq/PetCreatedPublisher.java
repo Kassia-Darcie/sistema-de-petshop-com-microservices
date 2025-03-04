@@ -1,7 +1,6 @@
 package com.gft.desafio_microservice.service_cadastro_pets.rabbitmq;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -15,12 +14,8 @@ public class PetCreatedPublisher {
     private final Queue petCreatedQueue;
 
     public void criarAgendamentoAutomatico(DadosPetParaAgendamento dadosPet) throws JsonProcessingException {
-        rabbitTemplate.convertAndSend(petCreatedQueue.getName(), convertToJson(dadosPet));
+        rabbitTemplate.convertAndSend(petCreatedQueue.getName(), dadosPet.toJson());
     }
 
-    private String convertToJson(DadosPetParaAgendamento dadosPet) throws JsonProcessingException {
-        ObjectMapper objectMapper = new ObjectMapper();
-        var json = objectMapper.writeValueAsString(dadosPet);
-        return json;
-    }
+
 }

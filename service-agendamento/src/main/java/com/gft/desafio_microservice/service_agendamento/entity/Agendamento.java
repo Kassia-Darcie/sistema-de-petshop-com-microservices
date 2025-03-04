@@ -1,11 +1,10 @@
 package com.gft.desafio_microservice.service_agendamento.entity;
 
 import com.gft.desafio_microservice.service_agendamento.enuns.StatusAgendamento;
-import com.gft.desafio_microservice.service_agendamento.enuns.TipoCuidado;
 import jakarta.persistence.*;
 import lombok.*;
 
-import org.hibernate.annotations.Cascade;
+
 import org.hibernate.proxy.HibernateProxy;
 
 import java.time.LocalDateTime;

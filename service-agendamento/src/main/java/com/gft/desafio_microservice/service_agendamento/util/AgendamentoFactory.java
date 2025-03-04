@@ -6,8 +6,6 @@ import com.gft.desafio_microservice.service_agendamento.enuns.StatusAgendamento;
 import com.gft.desafio_microservice.service_agendamento.enuns.TipoCuidado;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
-
 @Component
 public class AgendamentoFactory {
 

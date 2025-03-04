@@ -31,3 +31,5 @@ eureka:
 rabbitmq:
   queues:
     pet-created: pet_created
+    pet-info-request: pet.requests
+    pet-info-response: pet.responses

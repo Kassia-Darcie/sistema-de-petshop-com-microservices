@@ -30,6 +30,8 @@ eureka:
 rabbitmq:
   queues:
     pet-created: pet_created
+    pet-info-request: pet.requests
+    pet-info-response: pet.responses
 
 catAPI:
   key: "live_fi09t9ETpdnM78GGaInovYwTOuLB4hfbvxMlzXckahFiRJwoCresXP324E92hYkz"

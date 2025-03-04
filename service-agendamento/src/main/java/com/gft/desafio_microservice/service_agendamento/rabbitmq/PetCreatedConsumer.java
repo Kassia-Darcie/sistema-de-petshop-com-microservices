@@ -12,14 +12,13 @@ import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 @RequiredArgsConstructor
 @Slf4j
 public class PetCreatedConsumer {
 
-    private final Queue petCreatedQueue;
-    private final PetRepository petRepository;
     private final AgendamentoRepository agendamentoRepository;
 
     @RabbitListener(queues = "${rabbitmq.queues.pet-created}")
