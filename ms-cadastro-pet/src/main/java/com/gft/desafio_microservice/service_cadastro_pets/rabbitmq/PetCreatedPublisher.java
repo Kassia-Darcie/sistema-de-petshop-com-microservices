@@ -18,7 +18,7 @@ public class PetCreatedPublisher {
 
     private final RabbitTemplate rabbitTemplate;
 
-    public void criarAgendamentoAutomatico(DadosPetParaAgendamento dadosPet) throws JsonProcessingException {
+    public void criarAgendamentoAutomatico(PetInfoResponseDto dadosPet) throws JsonProcessingException {
         rabbitTemplate.convertAndSend(petCreatedExchange, petCreatedRoutingKey, dadosPet.toJson());
     }
 

@@ -14,7 +14,7 @@ public class PetInfoResponsePublisher {
     @Value("${rabbitmq.routing-key.pet-info-response}")
     private String petInfoResponseRoutingKey;
 
-    public void sendPetInfoResponse(DadosPetParaAgendamento dadosPet) {
+    public void sendPetInfoResponse(PetInfoResponseDto dadosPet) {
         try {
             rabbitTemplate.convertAndSend(petInfoResponseRoutingKey, dadosPet.toJson());
         } catch (JsonProcessingException e) {

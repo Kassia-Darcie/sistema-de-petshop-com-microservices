@@ -48,7 +48,7 @@ public class AgendamentoFactory {
         Agendamento agendamento = new Agendamento();
         agendamento.setData(LocalDateTime.parse(agendamentoManualDto.data(), DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
         agendamento.setPet(pet);
-        agendamento.setStatus(StatusAgendamento.AGENDADO);
+        agendamento.setStatus(StatusAgendamento.PENDENTE);
         for (String cuidado : agendamentoManualDto.cuidados()) {
             agendamento.getCuidados().add(cuidado);
         }

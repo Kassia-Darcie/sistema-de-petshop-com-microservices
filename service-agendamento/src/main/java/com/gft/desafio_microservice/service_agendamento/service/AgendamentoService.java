@@ -1,8 +1,21 @@
 package com.gft.desafio_microservice.service_agendamento.service;
 
+import com.gft.desafio_microservice.service_agendamento.dto.AgendamentoManualRequestDto;
+import com.gft.desafio_microservice.service_agendamento.entity.Agendamento;
+import com.gft.desafio_microservice.service_agendamento.entity.Pet;
+import com.gft.desafio_microservice.service_agendamento.enuns.StatusAgendamento;
 import com.gft.desafio_microservice.service_agendamento.rabbitmq.PetInfoRequestPublisher;
+import com.gft.desafio_microservice.service_agendamento.repository.AgendamentoRepository;
+import com.gft.desafio_microservice.service_agendamento.repository.PetRepository;
+import com.gft.desafio_microservice.service_agendamento.util.AgendamentoFactory;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
 import org.springframework.stereotype.Service;
 
 @Service
@@ -11,9 +24,30 @@ import org.springframework.stereotype.Service;
 public class AgendamentoService {
 
     private final PetInfoRequestPublisher petInfoRequestPublisher;
+    private final PetRepository petRepository;
+    private final AgendamentoRepository agendamentoRepository;
 
-    public void criarAgendamento(String petId) {
+    public StatusAgendamento criarAgendamento(String petId, AgendamentoManualRequestDto agendamentoManualRequestDto) {
+        Optional<Pet> petArmazenado = petRepository.findById(petId);
+        Pet pet = new Pet();
+        pet.setId(petId);
+        Agendamento agendamento = AgendamentoFactory.criarAgendamentoManual(agendamentoManualRequestDto, pet);
+        if (petArmazenado.isPresent()) {
+            agendamento = AgendamentoFactory.criarAgendamentoManual(agendamentoManualRequestDto, petArmazenado.get());
+            agendamento.setStatus(StatusAgendamento.AGENDADO);
+            log.info("Pet encontrado: {}", pet);
+        } else {
+            log.info("Solicitando dados do pet {}", petId);
+            petInfoRequestPublisher.sendPetInfoRequest(UUID.fromString(petId));
+        }
+        
+        agendamentoRepository.save(agendamento);
         log.info("Criando agendamento para o pet {}", petId);
-        petInfoRequestPublisher.sendPetInfoRequest(petId);
+        
+        return agendamento.getStatus();
+    }
+
+    public List<Agendamento> listarAgendamentos() {
+        return agendamentoRepository.findAll();
     }
 }

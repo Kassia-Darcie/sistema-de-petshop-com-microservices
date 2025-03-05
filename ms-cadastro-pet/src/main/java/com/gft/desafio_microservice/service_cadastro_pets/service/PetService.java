@@ -5,10 +5,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.gft.desafio_microservice.service_cadastro_pets.rabbitmq.DadosPetParaAgendamento;
+import com.gft.desafio_microservice.service_cadastro_pets.rabbitmq.PetInfoResponseDto;
 import com.gft.desafio_microservice.service_cadastro_pets.rabbitmq.PetCreatedPublisher;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
@@ -39,7 +38,7 @@ public class PetService {
            petEntity.setEspecie(Especie.valueOf(petDto.especie().toUpperCase()));
            getAditionalPetData(petEntity);
            Pet createdPet = petRepository.save(petEntity);
-           petCreatedPublisher.criarAgendamentoAutomatico(DadosPetParaAgendamento.fromEntity(createdPet));
+           petCreatedPublisher.criarAgendamentoAutomatico(PetInfoResponseDto.fromEntity(createdPet));
            return petEntity;
        } catch (JsonProcessingException e) {
            throw new RuntimeException(e);
