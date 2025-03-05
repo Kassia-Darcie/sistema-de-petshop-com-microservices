@@ -28,10 +28,20 @@ eureka:
     prefer-ip-address: true
 
 rabbitmq:
-  queues:
-    pet-created: pet_created
+  exchange: 
+    pet-created-exchange: pet-created-exchange
+    agendamento-exchange: agendamento-exchange
+  routing-key: 
+    pet-created: pet.created
     pet-info-request: pet.requests
     pet-info-response: pet.responses
+    appointment-created: appointment.created
+  queue: 
+    pet-created: pet-created-queue
+    pet-info-request: pet.requests
+    pet-info-response: pet.responses
+    appointment-created: appointment.created
+  
 
 catAPI:
   key: "live_fi09t9ETpdnM78GGaInovYwTOuLB4hfbvxMlzXckahFiRJwoCresXP324E92hYkz"

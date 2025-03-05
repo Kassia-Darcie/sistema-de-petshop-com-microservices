@@ -1,6 +1,5 @@
 package com.gft.desafio_microservice.service_agendamento.controller;
 
-import com.gft.desafio_microservice.service_agendamento.rabbitmq.PetInfoRequestPublisher;
 import com.gft.desafio_microservice.service_agendamento.service.AgendamentoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;

@@ -11,25 +11,46 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitMqConfig {
 
-    @Value("${rabbitmq.queues.pet-info-request}")
-    private String petRequest;
+    @Value("${rabbitmq.queue.pet-info-request}")
+    private String petRequestQueue;
 
-    @Value("${rabbitmq.queues.pet-info-response}")
-    private String petResponse;
+    @Value("${rabbitmq.queue.pet-info-response}")
+    private String petResponseQueue;
+
+    @Value("${rabbitmq.queue.appointment-created}")
+    private String appointmentCreatedQueue;
+
+    @Value("${rabbitmq.exchange.agendamento-exchange}")
+    private String agendamentoExchange;
+
+    @Value("${rabbitmq.routing-key.pet-info-request}")
+    private String petInfoRequestRoutingKey;
+
+    @Value("${rabbitmq.routing-key.pet-info-response}")
+    private String petInfoResponseRoutingKey;
+
+    @Value("${rabbitmq.routing-key.appointment-created}")
+    private String appointmentCreatedRoutingKey;
 
     @Bean
     public Queue petRequestQueue() {
-        return new Queue(petRequest, true);
+        return new Queue(petRequestQueue, true);
     }
 
     @Bean
     public Queue petResponseQueue() {
-        return new Queue(petResponse, true);
+        return new Queue(petResponseQueue, true);
     }
 
     @Bean
+    public Queue appointmentCreatedQueue() {
+        return new Queue(appointmentCreatedQueue, true);
+    }
+
+
+    @Bean
     public TopicExchange topicExchange() {
-        return new TopicExchange("pet-info-exchange");
+        return new TopicExchange(agendamentoExchange);
     }
 
     @Bean
@@ -37,7 +58,7 @@ public class RabbitMqConfig {
         return BindingBuilder
                 .bind(petRequestQueue())
                 .to(topicExchange())
-                .with(petRequest);
+                .with(petInfoRequestRoutingKey);
     }
 
     @Bean
@@ -45,6 +66,14 @@ public class RabbitMqConfig {
         return BindingBuilder
                 .bind(petResponseQueue())
                 .to(topicExchange())
-                .with(petResponse);
+                .with(petInfoResponseRoutingKey);
+    }
+
+    @Bean
+    public Binding appointmentCreated() {
+        return BindingBuilder
+                .bind(appointmentCreatedQueue())
+                .to(topicExchange())
+                .with(appointmentCreatedRoutingKey);
     }
 }

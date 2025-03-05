@@ -1,9 +1,14 @@
 package com.gft.desafio_microservice.service_agendamento.util;
 
+import com.gft.desafio_microservice.service_agendamento.dto.AgendamentoManualRequestDto;
 import com.gft.desafio_microservice.service_agendamento.entity.Agendamento;
 import com.gft.desafio_microservice.service_agendamento.entity.Pet;
 import com.gft.desafio_microservice.service_agendamento.enuns.StatusAgendamento;
 import com.gft.desafio_microservice.service_agendamento.enuns.TipoCuidado;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import org.springframework.stereotype.Component;
 
 @Component
@@ -37,5 +42,16 @@ public class AgendamentoFactory {
         } else {
             return TipoCuidado.CONSULTA;
         }
+    }
+
+    public static Agendamento criarAgendamentoManual(AgendamentoManualRequestDto agendamentoManualDto, Pet pet) {
+        Agendamento agendamento = new Agendamento();
+        agendamento.setData(LocalDateTime.parse(agendamentoManualDto.data(), DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
+        agendamento.setPet(pet);
+        agendamento.setStatus(StatusAgendamento.AGENDADO);
+        for (String cuidado : agendamentoManualDto.cuidados()) {
+            agendamento.getCuidados().add(cuidado);
+        }
+        return agendamento;
     }
 }

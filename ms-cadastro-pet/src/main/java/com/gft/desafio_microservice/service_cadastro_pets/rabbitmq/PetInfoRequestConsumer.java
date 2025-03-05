@@ -16,7 +16,7 @@ public class PetInfoRequestConsumer {
     private final PetRepository petRepository;
     private final PetInfoResponsePublisher petInfoResponsePublisher;
 
-    @RabbitListener(queues = "${rabbitmq.queues.pet-info-request}")
+    @RabbitListener(queues = "${rabbitmq.queue.pet-info-request}")
     private void obterDadosPet(@Payload String petId) {
         var pet = petRepository.findById(UUID.fromString(petId))
                 .orElseThrow(() -> new EntityNotFoundException("Pet não encontrado"));

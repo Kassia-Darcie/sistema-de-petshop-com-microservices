@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class PetInfoResponseConsumer {
 
-    @RabbitListener(queues = "${rabbitmq.queues.pet-info-response}")
+    @RabbitListener(queues = "${rabbitmq.queue.pet-info-response}")
     public void receivePetInfoResponse(@Payload String petInfo) {
         log.info(petInfo);
     }

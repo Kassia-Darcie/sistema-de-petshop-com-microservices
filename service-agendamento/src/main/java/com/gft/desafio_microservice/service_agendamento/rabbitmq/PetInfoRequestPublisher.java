@@ -2,9 +2,8 @@ package com.gft.desafio_microservice.service_agendamento.rabbitmq;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-
-import org.springframework.amqp.core.TopicExchange;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -13,10 +12,16 @@ import org.springframework.stereotype.Component;
 public class PetInfoRequestPublisher {
 
     private final RabbitTemplate rabbitTemplate;
-    private final TopicExchange topicExchange;
+
+    @Value("${rabbitmq.exchange.agendamento-exchange}")
+    private String exchange;
+
+    @Value("${rabbitmq.routing-key.pet-info-request}")
+    private String routingKey;
 
     public void sendPetInfoRequest(String petId) {
-        rabbitTemplate.convertAndSend(topicExchange.getName(), "pet.requests", petId);
-        log.info("Solicitando dados do pet de id: {}\nExchange: {}\nRoutingKey: {}", petId, topicExchange.getName(), "${rabbitmq.queues.pet-info-request}");
+        
+        rabbitTemplate.convertAndSend(exchange, routingKey, petId);
+        log.info("Solicitando dados do pet de id: {}\nExchange: {}\nRoutingKey: {}", petId, exchange, routingKey);
     }
 }
