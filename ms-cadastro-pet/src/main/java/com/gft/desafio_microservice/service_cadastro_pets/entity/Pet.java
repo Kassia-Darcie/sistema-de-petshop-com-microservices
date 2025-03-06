@@ -1,25 +1,21 @@
 package com.gft.desafio_microservice.service_cadastro_pets.entity;
 
-import java.util.UUID;
-
-import org.hibernate.annotations.UuidGenerator;
-
 import com.gft.desafio_microservice.service_cadastro_pets.enuns.Especie;
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.proxy.HibernateProxy;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import java.util.Objects;
+import java.util.UUID;
 
 
 @Entity
 @Table(name = "tb_pets")
-@Data
+@Getter
+@Setter
+@ToString
+@RequiredArgsConstructor
 @NoArgsConstructor
 public class Pet {
 
@@ -29,12 +25,18 @@ public class Pet {
     @Column(columnDefinition = "BINARY(16)")
     private UUID id;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 50)
     private String nome;
+
     @Enumerated(EnumType.STRING)
     private Especie especie;
+
+    @Column(nullable = false, length = 50)
     private String tutor;
+
+    @Column(nullable = false, length = 50)
     private String emailTutor;
+
     @Column(columnDefinition = "VARCHAR(50) DEFAULT 'Sem raça definida'")
     private String raca;
     private String idade;
@@ -43,4 +45,19 @@ public class Pet {
     private String descricao;
     private String imagem;
 
+    @Override
+    public final boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null) return false;
+        Class<?> oEffectiveClass = o instanceof HibernateProxy ? ((HibernateProxy) o).getHibernateLazyInitializer().getPersistentClass() : o.getClass();
+        Class<?> thisEffectiveClass = this instanceof HibernateProxy ? ((HibernateProxy) this).getHibernateLazyInitializer().getPersistentClass() : this.getClass();
+        if (thisEffectiveClass != oEffectiveClass) return false;
+        Pet pet = (Pet) o;
+        return getId() != null && Objects.equals(getId(), pet.getId());
+    }
+
+    @Override
+    public final int hashCode() {
+        return this instanceof HibernateProxy ? ((HibernateProxy) this).getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
+    }
 }

@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.gft.desafio_microservice.service_cadastro_pets.exception.PetNotFoundException;
 import com.gft.desafio_microservice.service_cadastro_pets.rabbitmq.PetInfoResponseDto;
 import com.gft.desafio_microservice.service_cadastro_pets.rabbitmq.PetCreatedPublisher;
 import org.springframework.beans.BeanUtils;
@@ -49,8 +50,9 @@ public class PetService {
       return petRepository.findAll(spec);
    }
 
-   public Optional<Pet> findPetById(UUID id) {
-      return petRepository.findById(id);
+   public Pet findPetById(UUID id) {
+       return petRepository.findById(id)
+               .orElseThrow(() -> new PetNotFoundException(id));
    }
 
    private void getAditionalPetData(Pet pet) {
@@ -80,7 +82,7 @@ public class PetService {
    }
 
    public void updatePet(UUID id, PetDto pet) {
-      var petToUpdate = this.findPetById(id).orElseThrow();
+      var petToUpdate = this.findPetById(id);
       petToUpdate.setTutor(pet.tutor());
       petToUpdate.setEmailTutor(pet.emailTutor());
       petToUpdate.setIdade(pet.idade());
@@ -90,7 +92,10 @@ public class PetService {
    }
 
    public void deletePet(UUID id) {
-      petRepository.deleteById(id);
+      if (!petRepository.existsById(id)) {
+          throw new PetNotFoundException(id);
+      }
+        petRepository.deleteById(id);
 
    }
 }

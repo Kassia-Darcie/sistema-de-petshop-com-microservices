@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -54,23 +55,14 @@ public class PetController {
 
    @GetMapping("/{id}")
    public ResponseEntity<Object> getPetById(@PathVariable("id") UUID petId) {
-      Optional<Pet> pet = petService.findPetById(petId);
-      if (pet.isEmpty()) {
-	 return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	       .body("Pet não encontrado.");
-      } 
-      return ResponseEntity.ok(pet.get());
+      Pet pet = petService.findPetById(petId);
+
+      return ResponseEntity.ok(pet);
 
    }
 
    @PutMapping("/{id}")
-   public ResponseEntity<String> updatePet(@PathVariable UUID id,
-	 @RequestBody PetDto pet) {
-      if (petService.findPetById(id).isEmpty()) {
-	 return ResponseEntity.status(HttpStatus.NOT_FOUND)
-	       .body("Pet não encontrado.");
-      }
-
+   public ResponseEntity<String> updatePet(@PathVariable UUID id, @RequestBody @Valid PetDto pet) {
       petService.updatePet(id, pet);
 
       return ResponseEntity.ok("Pet atualizado");
@@ -78,7 +70,6 @@ public class PetController {
 
    @DeleteMapping("/{id}")
    public ResponseEntity deletePet(@PathVariable UUID id) {
-      // TODO exception handling
       petService.deletePet(id);
       return ResponseEntity.noContent().build();
    }
