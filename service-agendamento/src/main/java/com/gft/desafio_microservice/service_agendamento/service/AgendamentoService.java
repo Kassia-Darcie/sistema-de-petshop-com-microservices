@@ -8,7 +8,9 @@ import com.gft.desafio_microservice.service_agendamento.rabbitmq.PetInfoRequestP
 import com.gft.desafio_microservice.service_agendamento.repository.AgendamentoRepository;
 import com.gft.desafio_microservice.service_agendamento.repository.PetRepository;
 import com.gft.desafio_microservice.service_agendamento.util.AgendamentoFactory;
+import com.gft.desafio_microservice.service_agendamento.util.DateFormatter;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -49,5 +51,30 @@ public class AgendamentoService {
 
     public List<Agendamento> listarAgendamentos() {
         return agendamentoRepository.findAll();
+    }
+
+    public Agendamento obterAgendamento(Long agendamentoId) {
+        return agendamentoRepository.findById(agendamentoId)
+                .orElseThrow(() -> new EntityNotFoundException("Agendamento não encontrado"));
+    }
+
+    public void atualizarHorarioAgendamento(Long id, String novoHorario) {
+        Agendamento agendamento = obterAgendamento(id);
+        agendamento.setData(DateFormatter.convertToLocalDateTime(novoHorario));
+        agendamento.setStatus(StatusAgendamento.AGENDADO);
+        agendamentoRepository.save(agendamento);
+        log.info("Horário do agendamento {} atualizado para {}", id, novoHorario);
+    }
+
+    public void cancelarAgendamento(Long agendamentoId) {
+        Agendamento agendamento = obterAgendamento(agendamentoId);
+        agendamento.setStatus(StatusAgendamento.CANCELADO);
+        agendamentoRepository.save(agendamento);
+        log.info("Agendamento {} cancelado", agendamentoId);
+    }
+
+    public void deletarAgendamento(Long agendamentoId) {
+        agendamentoRepository.deleteById(agendamentoId);
+        log.info("Agendamento {} deletado", agendamentoId);
     }
 }

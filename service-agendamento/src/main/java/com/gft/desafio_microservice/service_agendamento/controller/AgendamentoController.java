@@ -5,21 +5,16 @@ import com.gft.desafio_microservice.service_agendamento.entity.Agendamento;
 import com.gft.desafio_microservice.service_agendamento.enuns.StatusAgendamento;
 import com.gft.desafio_microservice.service_agendamento.service.AgendamentoService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
 
 
 @RestController
-@RequestMapping("api/agendamento")
+@RequestMapping("api/agendamentos")
 @RequiredArgsConstructor
 public class AgendamentoController {
 
@@ -29,7 +24,11 @@ public class AgendamentoController {
     public ResponseEntity<List<Agendamento>> listarAgendamentos() {
         return ResponseEntity.ok(agendamentoService.listarAgendamentos());
     }
-    
+
+    @GetMapping("/{id}")
+    public String obterAgendamento(@RequestParam String param) {
+        return new String();
+    }
 
     @PostMapping(params = "petId")
     public ResponseEntity<String> criarAgendamento(@RequestParam("petId") String petId, @RequestBody AgendamentoManualRequestDto agendamentoManualRequestDto) {
@@ -43,5 +42,23 @@ public class AgendamentoController {
             return ResponseEntity.accepted().body(msg);
         }
 
+    }
+
+    @PatchMapping("{id}")
+    public ResponseEntity<String> atualizarHorarioAgendamento(@PathVariable("id") Long id, @RequestParam String novoHorario) {
+        agendamentoService.atualizarHorarioAgendamento(id, novoHorario);
+        return ResponseEntity.status(HttpStatus.OK).body("Horário do agendamento atualizado com sucesso");
+    }
+
+    @PatchMapping("{id}/cancelar")
+    public ResponseEntity<String> cancelarAgendamento(@PathVariable("id") Long id) {
+        agendamentoService.cancelarAgendamento(id);
+        return ResponseEntity.status(HttpStatus.OK).body("Agendamento cancelado com sucesso");
+    }
+
+    @DeleteMapping("{id}")
+    public ResponseEntity<String> deletarAgendamento(@PathVariable("id") Long id) {
+        agendamentoService.deletarAgendamento(id);
+        return ResponseEntity.status(HttpStatus.OK).body("Agendamento deletado com sucesso");
     }
 }

@@ -20,7 +20,7 @@ public class ServiceGatewayApplication {
 		return builder.routes()
 				.route("service-cadastro-pets", r -> r.path("/api/pets/**")
 						.uri("lb://service-cadastro-pets"))
-				.route("service-agendamento", r -> r.path("/api/agendamento/**")
+				.route("service-agendamento", r -> r.path("/api/agendamentos/**")
 						.uri("lb://service-agendamento"))
 				.build();
 	}

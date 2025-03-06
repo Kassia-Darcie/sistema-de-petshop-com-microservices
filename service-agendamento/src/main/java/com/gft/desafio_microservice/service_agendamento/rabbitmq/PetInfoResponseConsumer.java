@@ -6,11 +6,9 @@ import lombok.extern.slf4j.Slf4j;
 import java.util.List;
 
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
-import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gft.desafio_microservice.service_agendamento.dto.PetInfoResponseDto;
 import com.gft.desafio_microservice.service_agendamento.entity.Agendamento;

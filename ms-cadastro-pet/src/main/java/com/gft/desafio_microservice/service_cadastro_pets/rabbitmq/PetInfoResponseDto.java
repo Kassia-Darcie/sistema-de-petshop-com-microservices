@@ -4,8 +4,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gft.desafio_microservice.service_cadastro_pets.entity.Pet;
 
-import java.util.UUID;
-
 public record PetInfoResponseDto(String petId,
                                       String petName,
                                       String especie,

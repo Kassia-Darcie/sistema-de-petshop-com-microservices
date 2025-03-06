@@ -6,9 +6,6 @@ import com.gft.desafio_microservice.service_agendamento.entity.Pet;
 import com.gft.desafio_microservice.service_agendamento.enuns.StatusAgendamento;
 import com.gft.desafio_microservice.service_agendamento.enuns.TipoCuidado;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
 import org.springframework.stereotype.Component;
 
 @Component
@@ -46,7 +43,7 @@ public class AgendamentoFactory {
 
     public static Agendamento criarAgendamentoManual(AgendamentoManualRequestDto agendamentoManualDto, Pet pet) {
         Agendamento agendamento = new Agendamento();
-        agendamento.setData(LocalDateTime.parse(agendamentoManualDto.data(), DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")));
+        agendamento.setData(DateFormatter.convertToLocalDateTime(agendamentoManualDto.data()));
         agendamento.setPet(pet);
         agendamento.setStatus(StatusAgendamento.PENDENTE);
         for (String cuidado : agendamentoManualDto.cuidados()) {
@@ -54,4 +51,6 @@ public class AgendamentoFactory {
         }
         return agendamento;
     }
+
+    
 }
