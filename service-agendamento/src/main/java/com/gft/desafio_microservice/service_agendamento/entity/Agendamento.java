@@ -15,6 +15,7 @@ import java.util.Objects;
 @Entity
 @Table(name = "tb_agendamento")
 @Getter @Setter @ToString @AllArgsConstructor @NoArgsConstructor
+@Builder
 public class Agendamento {
 
     @Id

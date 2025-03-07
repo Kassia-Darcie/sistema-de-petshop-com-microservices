@@ -9,7 +9,10 @@ public class DateFormatter {
     }
 
     public static String convertToString(LocalDateTime data) {
-        return data.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+        if (data == null) {
+            return "Sem data definida";
+        }
+        return data.format(DateTimeFormatter.ofPattern("dd/MM/yyyy às HH:mm"));
     }
 
 }

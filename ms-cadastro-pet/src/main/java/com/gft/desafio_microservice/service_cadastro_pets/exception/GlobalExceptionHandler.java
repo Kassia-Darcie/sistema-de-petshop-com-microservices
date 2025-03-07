@@ -37,6 +37,4 @@ public class GlobalExceptionHandler {
         return errors;
     }
 
-
-    private record ErrorResponse(int status, String message, LocalDateTime timestamp){}
 }

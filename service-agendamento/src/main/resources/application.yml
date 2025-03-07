@@ -1,5 +1,5 @@
 server:
-  port: 7000
+  port: 7001
 
 spring:
   application:
@@ -19,6 +19,8 @@ spring:
     port: 5672
     username: guest
     password: guest
+
+
 
 eureka:
   client:
