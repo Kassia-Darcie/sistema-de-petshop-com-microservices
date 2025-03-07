@@ -21,5 +21,12 @@ services:
     volumes:
       - db-agendamento-data:/var/lib/postgresql/data
 
+  mailHog:
+    image: mailhog/mailhog
+    container_name: desafioMs-mailhog
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
 volumes:
   db-agendamento-data:

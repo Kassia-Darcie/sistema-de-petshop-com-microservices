@@ -1,5 +1,6 @@
 package com.gft.desafio_microservice.service_agendamento.rabbitmq;
 
+import com.gft.desafio_microservice.service_agendamento.dto.AgendamentoEmailDto;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -23,6 +24,7 @@ import com.gft.desafio_microservice.service_agendamento.repository.PetRepository
 public class PetInfoResponseConsumer {
     private AgendamentoRepository agendamentoRepository;
     private PetRepository petRepository;
+    private AppointmentCreatedPublisher appointmentCreatedPublisher;
 
     @RabbitListener(queues = "${rabbitmq.queue.pet-info-response}")
     public void receivePetInfoResponse(String petInfo) {
@@ -40,10 +42,14 @@ public class PetInfoResponseConsumer {
                     pet.setRaca(petInfoResponseDto.raca());
                     pet.setIdade(petInfoResponseDto.idade());
                     petRepository.save(pet);
+                    agendamentoPendente.setPet(pet);
                     agendamentoPendente.setStatus(StatusAgendamento.AGENDADO);
                     agendamentoRepository.save(agendamentoPendente);
+
+                    appointmentCreatedPublisher.sendAppointmentCreated(AgendamentoEmailDto.fromEntity(agendamentoPendente));
                 }
             });
+
             log.info(agendamento.getFirst().toString());
         } catch (JsonProcessingException e) {
             log.error("Error processing JSON", e);

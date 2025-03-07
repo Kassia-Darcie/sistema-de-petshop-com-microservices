@@ -1,9 +1,11 @@
 package com.gft.desafio_microservice.service_agendamento.service;
 
+import com.gft.desafio_microservice.service_agendamento.dto.AgendamentoEmailDto;
 import com.gft.desafio_microservice.service_agendamento.dto.AgendamentoManualRequestDto;
 import com.gft.desafio_microservice.service_agendamento.entity.Agendamento;
 import com.gft.desafio_microservice.service_agendamento.entity.Pet;
 import com.gft.desafio_microservice.service_agendamento.enuns.StatusAgendamento;
+import com.gft.desafio_microservice.service_agendamento.rabbitmq.AppointmentCreatedPublisher;
 import com.gft.desafio_microservice.service_agendamento.rabbitmq.PetInfoRequestPublisher;
 import com.gft.desafio_microservice.service_agendamento.repository.AgendamentoRepository;
 import com.gft.desafio_microservice.service_agendamento.repository.PetRepository;
@@ -26,6 +28,7 @@ import org.springframework.stereotype.Service;
 public class AgendamentoService {
 
     private final PetInfoRequestPublisher petInfoRequestPublisher;
+    private final AppointmentCreatedPublisher appointmentCreatedPublisher;
     private final PetRepository petRepository;
     private final AgendamentoRepository agendamentoRepository;
 
@@ -43,7 +46,8 @@ public class AgendamentoService {
             petInfoRequestPublisher.sendPetInfoRequest(UUID.fromString(petId));
         }
         
-        agendamentoRepository.save(agendamento);
+        var novoAgendamento = agendamentoRepository.save(agendamento);
+        appointmentCreatedPublisher.sendAppointmentCreated(AgendamentoEmailDto.fromEntity(novoAgendamento));
         log.info("Criando agendamento para o pet {}", petId);
         
         return agendamento.getStatus();

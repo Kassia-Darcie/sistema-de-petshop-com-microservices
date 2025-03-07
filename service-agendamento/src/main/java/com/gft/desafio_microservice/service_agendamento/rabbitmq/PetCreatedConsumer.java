@@ -1,6 +1,7 @@
 package com.gft.desafio_microservice.service_agendamento.rabbitmq;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.gft.desafio_microservice.service_agendamento.dto.AgendamentoEmailDto;
 import com.gft.desafio_microservice.service_agendamento.entity.Agendamento;
 import com.gft.desafio_microservice.service_agendamento.entity.Pet;
 import com.gft.desafio_microservice.service_agendamento.repository.AgendamentoRepository;
@@ -17,6 +18,7 @@ import org.springframework.stereotype.Service;
 public class PetCreatedConsumer {
 
     private final AgendamentoRepository agendamentoRepository;
+    private final AppointmentCreatedPublisher appointmentCreatedPublisher;
 
     @RabbitListener(queues = "${rabbitmq.queue.pet-created}")
     public void criarAgendamentoAutomatico(@Payload String petCriado) {
@@ -24,8 +26,10 @@ public class PetCreatedConsumer {
             var mapper = new ObjectMapper();
             Pet pet = mapper.readValue(petCriado, Pet.class);
             Agendamento agendamento = AgendamentoFactory.criarAgendamentoAutomatico(pet);
-            agendamentoRepository.save(agendamento);
+            agendamento = agendamentoRepository.save(agendamento);
             log.info(agendamento.toString());
+
+            appointmentCreatedPublisher.sendAppointmentCreated(AgendamentoEmailDto.fromEntity(agendamento));
         } catch (Exception e) {
             log.error("Erro ao criar agendamento automatico: {}", e
                     .getMessage());
