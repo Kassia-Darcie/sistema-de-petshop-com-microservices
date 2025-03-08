@@ -3,7 +3,7 @@ spring:
     name: ms-notificacao
   profiles:
     active:
-      - test
+      - dev
 
   rabbitmq:
     host: localhost
