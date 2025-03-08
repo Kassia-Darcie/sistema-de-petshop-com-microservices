@@ -48,7 +48,7 @@ Este projeto consiste em um sistema de gerenciamento para petshops utilizando um
 ### 1. Clonando o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/desafio-microservices.git
+git clone https://git.gft.com/kalo/desafio-microservices
 cd desafio-microservices
 ```
 
